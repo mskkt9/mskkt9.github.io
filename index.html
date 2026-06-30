@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เคล็ดลับการย้อมผมหงอกแบบถูกวิธี</title>
+    <style>
+        /* CSS: Earth Tone Style & Layout */
+        :root {
+            --bg-color: #F9F6F0; /* สีครีมเอิร์ธโทน */
+            --primary-color: #8C6239; /* น้ำตาลอบอุ่น */
+            --secondary-color: #D4A373; /* น้ำตาลอ่อน */
+            --text-dark: #4A3E3D; /* น้ำตาลเข้มเกือบดำสำหรับตัวอักษร */
+            --text-light: #FFFFFF;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Helvetica Neue', 'Arial';
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Header Banner */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            text-align: center;
+            padding: 60px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Introduction Card */
+        .intro-box {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            margin-bottom: 40px;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .intro-box h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Timeline Navigation (JavaScript Tab) */
+        .step-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background-color: #EFE9DB;
+            border: none;
+            color: var(--text-dark);
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+        }
+
+        .nav-btn.active, .nav-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            box-shadow: 0 4px 10px rgba(140, 98, 57, 0.3);
+        }
+
+        /* Step Content Area */
+        .step-content {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            min-height: 300px;
+            transition: opacity 0.3s ease;
+        }
+
+        .step-panel {
+            display: none;
+        }
+
+        .step-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .step-number {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .step-panel h3 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .step-panel ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .step-panel li {
+            margin-bottom: 8px;
+        }
+
+        .tip-box {
+            background-color: #F0EAE1;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #A08E82;
+            font-size: 0.9rem;
+            border-top: 1px solid #EAE3D2;
+            margin-top: 60px;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .step-content { padding: 25px; }
+            .step-navigation { justify-content: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ครีมปิดผมขาวอย่างโปร</h1>
+        <p>เปลี่ยนผมหงอกให้กลับมาดูดี มีชีวิตชีวา ด้วยวิธีที่ถูกต้องและปลอดภัย</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="intro-box">
+            <h2>ทำไมต้องย้อมให้ถูกวิธี?</h2>
+            <p>โครงสร้างของผมหงอกจะมีความหยาบ และทำสียากกว่าผมปกติ การย้อมผิดวิธีนอกจากจะทำให้สีไม่ติดทนแล้ว ยังอาจทำให้หนังศีรษะระคายเคืองได้ มาดู 4 ขั้นตอนง่ายๆ ที่จะช่วยให้คุณย้อมผมหงอกได้อย่างมีประสิทธิภาพสูงสุดครับ</p>
+        </div>
+
+        <div class="step-navigation">
+            <button class="nav-btn active" onclick="showStep(1)">1. เตรียมผม</button>
+            <button class="nav-btn" onclick="showStep(2)">2. ผสมและทดสอบ</button>
+            <button class="nav-btn" onclick="showStep(3)">3. ลงน้ำยา</button>
+            <button class="nav-btn" onclick="showStep(4)">4. บำรุงหลังย้อม</button>
+        </div>
+
+        <div class="step-content">
+            
+            <div id="step1" class="step-panel active">
+                <span class="step-number">ขั้นตอนที่ 1</span>
+                <h3>การเตรียมเส้นผมและหนังศีรษะ</h3>
+                <p>จุดเริ่มต้นที่สำคัญที่สุดเพื่อให้สีย้อมติดทนนานและสม่ำเสมอ:</p>
+                <ul>
+                    <li><strong>สระผมก่อนล่วงหน้า 1-2 วัน:</strong> ห้ามสระผมในวันที่จะย้อม เพราะน้ำมันธรรมชาติบนหนังศีรษะจะช่วยเป็นเกราะป้องกันการระคายเคืองจากสารเคมี</li>
+                    <li><strong>ห้ามใช้ครีมนวดผม:</strong> ในการสระครั้งสุดท้ายก่อนย้อม เพราะครีมนวดจะเคลือบเส้นผมทำให้สีย้อมซึมเข้าสู่แกนผมหงอกได้ยาก</li>
+                    <li><strong>ทาโลชั่นกันเปื้อน:</strong> นำเบบี้ออยล์หรือวาสลีนทารอบกรอบหน้า ใบหู และท้ายทอย เพื่อป้องกันสีย้อมเลอะติดผิวหนัง</li>
+                </ul>
+                <div class="tip-box">
+                    <strong>💡 Pro Tip:</strong> เป่าผมให้แห้งสนิท 100% ก่อนเริ่มลงมือย้อม เพราะความชื้นในผมจะทำให้สีย้อมเจือจางลง
+                </div>
+            </div>
+
+            <div id="step2" class="step-panel">
+                <span class="step-number">ขั้นตอนที่ 2</span>
+                <h3>การผสมผลิตภัณฑ์และทดสอบการแพ้</h3>
+                <p>ปลอดภัยไว้ก่อน เพื่อหลีกเลี่ยงอาการแพ้สารเคมีรุนแรง:</p>
+                <ul>
+                    <li><strong>ทดสอบการแพ้ (Patch Test):</strong> แต้มน้ำยาที่ผสมแล้วปริมาณเล็กน้อยที่บริเวณท้องแขนหรือหลังใบหู ทิ้งไว้ 24-48 ชั่วโมง หากมีผื่นแดงหรือคัน ให้หยุดใช้ทันที</li>
+                    <li><strong>ผสมในภาชนะพลาสติกหรือแก้ว:</strong> หลีกเลี่ยงภาชนะที่เป็นโลหะเด็ดขาด เพราะโลหะจะทำปฏิกิริยากับสารเคมีในน้ำยาย้อมผม ทำให้สีเพี้ยนได้</li>
+                    <li><strong>ผสมแล้วต้องใช้ทันที:</strong> ไม่ควรตั้งทิ้งไว้นานเกิน 15-20 นาทีหลังผสม เพราะประสิทธิภาพของตัวแปรสภาพสีจะลดลงเรื่อยๆ</li>
+                </ul>
+            </div>
+
+            <div id="step3" class="step-panel">
+                <span class="step-number">ขั้นตอนที่ 3</span>
+                <h3>เทคนิคการลงน้ำยาย้อมผม</h3>
+                <p>จัดการกับข้อจำกัดของผมขาวที่ทำสียากกว่าผมปกติ:</p>
+                <ul>
+                    <li><strong>เน้นบริเวณผมหงอกก่อน:</strong> เริ่มทาจากจุดที่มีผมหงอกหนาแน่นที่สุด (มักจะเป็นจอนผม หรือรอยแสกกลาง) เพราะบริเวณนี้ต้องการเวลาในการดูดซับสีนานที่สุด</li>
+                    <li><strong>แบ่งผมเป็นช่อเล็กๆ:</strong> ใช้หวีหางแหลมแบ่งผมเป็นส่วนๆ เพื่อให้มั่นใจว่าน้ำยาทาเคลือบเส้นผมขาวได้ทั่วถึงทุกเส้น</li>
+                    <li><strong>จับเวลาอย่างเคร่งครัด:</strong> ทิ้งไว้ตามเวลาที่ระบุข้างกล่อง (ส่วนใหญ่ประมาณ 30-45 นาที) การทิ้งไว้นานเกินไปไม่ได้ช่วยให้สีเข้มขึ้น แต่จะทำให้ผมแห้งเสีย</li>
+                </ul>
+                <div class="tip-box">
+                    <strong>💡 Pro Tip:</strong> หากเป็นคนผมเส้นใหญ่และย้อมติดยาก สามารถใช้หมวกคลุมผมพลาสติกคลุมไว้เพื่อกักเก็บความร้อน ช่วยให้เกล็ดผมเปิดตัวได้ดีขึ้น
+                </div>
+            </div>
+
+            <div id="step4" class="step-panel">
+                <span class="step-number">ขั้นตอนที่ 4</span>
+                <h3>การล้างออกและการบำรุงหลังทำสี</h3>
+                <p>ล็อคเม็ดสีให้อยู่หมัด พร้อมฟื้นฟูสภาพเส้นผมทันที:</p>
+                <ul>
+                    <li><strong>ล้างด้วยน้ำสะอาดจนใส:</strong> ใช้น้ำอุณหภูมิปกติ (หลีกเลี่ยงน้ำอุ่นจัด) ล้างหนังศีรษะและเส้นผมจนกว่าน้ำที่ไหลผ่านจะไม่มีสีของแม่สีปนออกมา</li>
+                    <li><strong>ใช้ทรีตเมนต์สำหรับผมทำสี:</strong> ชโลมครีมนวดหรือทรีตเมนต์ที่แถมมาในกล่อง ทิ้งไว้ 3-5 นาที เพื่อช่วยปิดเกล็ดผมและล็อคสีผมให้ติดทนนาน</li>
+                    <li><strong>งดสระผมด้วยแชมพู 48 ชั่วโมง:</strong> หลังย้อมเสร็จ เพื่อปล่อยให้เม็ดสีเซ็ตตัวเข้ากับแกนผมได้อย่างเต็มที่</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 เคล็ดลับการดูแลเส้นผมอย่างถูกวิธี | สไตล์มินิมอลเอิร์ธโทน</p>
+    </footer>
+
+    <script>
+        function showStep(stepNumber) {
+            // 1. ซ่อนทุก ๆ Step Panel ก่อน
+            const panels = document.querySelectorAll('.step-panel');
+            panels.forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            // 2. เอาคลาส active ออกจากปุ่มกดทั้งหมด
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // 3. แสดง Panel และเปลี่ยนสถานะปุ่มที่ถูกเลือก
+            document.getElementById('step' + stepNumber).classList.add('active');
+            buttons[stepNumber - 1].classList.add('active');
+        }
+    </script>
+</body>
+</html>
